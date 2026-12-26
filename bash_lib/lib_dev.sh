@@ -30,6 +30,7 @@ export PATH="/Applications/RealVNC/VNC\ Viewer.app/Contents/MacOS:${PATH}" # vnc
 export PATH="/opt/homebrew/opt/python@3.13/libexec/bin:${PATH}"
 export PATH="${HOME}/Documents/code/tools/yt-dlp_macos:${PATH}"
 export PATH="/Applications/Xcode.app/Contents/Developer/usr/bin:${PATH}" # use xcode git
+export PATH="~/.local/bin:${PATH}" # claude / antigravity cli are here
 
 #start a http server in current directory
 alias webserverhere='python -m http.server 8070'

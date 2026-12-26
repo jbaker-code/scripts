@@ -15,7 +15,10 @@
 ########################################################################
 #
 # UPDATES:
-# 2024/07/19
+# 2026/25/11
+#  - add lib_rclone.sh
+#
+# 2026/07/19
 #  - add lib_git.sh
 #  - move various helper functions to libs such as lib_security.sh
 #
@@ -80,6 +83,7 @@ source "${MY_SCRIPTS_HOME}/bash_lib/lib_files.sh"
 source "${MY_SCRIPTS_HOME}/bash_lib/lib_macos.sh"
 source "${MY_SCRIPTS_HOME}/bash_lib/lib_media.sh"
 source "${MY_SCRIPTS_HOME}/bash_lib/lib_rsync.sh"
+source "${MY_SCRIPTS_HOME}/bash_lib/lib_rclone.sh"
 source "${MY_SCRIPTS_HOME}/bash_lib/lib_security.sh"
 source "${MY_SCRIPTS_HOME}/bash_lib/lib_zip_helpers.sh"
 source "${MY_SCRIPTS_HOME}/bash_lib/lib_backup.sh"

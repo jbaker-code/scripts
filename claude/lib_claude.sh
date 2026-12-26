@@ -12,28 +12,6 @@ fi
 # as of june 2026, the official claude code dmg weirdly puts claude here:
 export PATH=${PATH}:~/.local/bin
 
-function claude_start_docker {
-	echo "Entering docker container, to run claude: claude daemon start --dangerously-skip-permissions"
-	echo "Reference for claude-pod: https://github.com/trekhleb/claude-pod"
-	echo ""
-	alias claude_run_here='${TOOLS}/claude-pod/claude-pod'
-}
-export -f claude_start_docker
-
-function claude_start_vm {
-	echo "Running VM for claude"
-	echo "Expanding maxfilesperproc to 262144"
-	sudo sysctl -w kern.maxfilesperproc=262144 kern.maxfiles=1048576
-	ulimit -n 262144
-	local TMP_VM_NAME="${CLAUDE_VM_NAME:-tahoe100}"	
-	local VM_DIRS="\"--dir=scripts:${CODE}/personal/scripts:ro\""
-	local VM_DIRS="${VM_DIRS} \"--dir=claude:${CODE}/claude\""
-	local VM_CMD="tart run ${VM_DIRS} \"${TMP_VM_NAME}\""
-	echo "VM CMD: ${VM_CMD}"
-	eval ${VM_CMD}
-}
-export -f claude_start_vm
-
 # arg 1 is name of the claude code session (example "NBA JAM Hacks")
 function claude_run_here {
 	if [ -z "${1}" ]; then
@@ -59,14 +37,9 @@ function claude_run_here {
     echo "${TMP_PROJECT_SETTINGS_JSON}:"
     cat "${TMP_PROJECT_SETTINGS_JSON}"
 
-    echo "Press key to continue"
-    read
-
 	local TMP_OVERRIDE_SETTINGS_JSON="${MY_SCRIPTS_HOME}/claude/claude-settings.json"
 	echo "${TMP_OVERRIDE_SETTINGS_JSON}:"
     cat "${TMP_OVERRIDE_SETTINGS_JSON}"
-	echo "Press key to continue"
-    read
 
 	local CLAUDE_SESSION_NAME="${1:-"code session"}"
 	# inside a tart VM, this is the ip of your host

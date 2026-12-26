@@ -138,7 +138,7 @@ function run_backup_job {
 	#md5tool.sh CREATE "/Applications/Wine"
 	#my_rsync ${RSYNC_ARGS} "/Applications/Wine" "${TARGET_DIR}/wine/"
 
-	date >> "${TARGET_DIR}/backupdate.txt"			
+	date > "${TARGET_DIR}/backupdate.txt"			
 }
 
 # arg 1 is target drive
@@ -264,7 +264,6 @@ if [ "${FLAG_BACKUP_LOCAL}" = "true" ]; then
 	brew leaves > "${MISC_FOLDER}/brewlist.txt"
 	defaults read /Library/Preferences/com.apple.TimeMachine SkipPaths > "${MISC_FOLDER}/timemachine_excludes.txt"
 	find /Applications -maxdepth 1 | sort > "${MISC_FOLDER}/apps.txt"
-	date >> "${LOCAL_RSYNC_TARGET_DIR}/backupdate.txt"
 
 	echo "backing up code"
 	my_rsync "${MY_USER_HOME}/Documents/code" "${LOCAL_RSYNC_TARGET_DIR}/"
@@ -298,6 +297,7 @@ if [ "${FLAG_BACKUP_LOCAL}" = "true" ]; then
 		my_rsync "${MY_USER_HOME}/Library/Application Support/factorio" "${LOCAL_RSYNC_TARGET_DIR}/Games/"
 	fi
 
+	date > "${LOCAL_RSYNC_TARGET_DIR}/backupdate.txt"
 	echo "Creating md5 in ${LOCAL_RSYNC_TARGET_DIR}"
 	md5tool.sh CREATE "${LOCAL_RSYNC_TARGET_DIR}"
 	echo "[Finished Local Backup Step.]"
